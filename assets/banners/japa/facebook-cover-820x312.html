@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JAPA – Facebook Cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 820px;
+    height: 312px;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .banner {
+    width: 820px;
+    height: 312px;
+    position: relative;
+    overflow: hidden;
+    background: #040C1A;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      #030810 0%,
+      #0C1E3A 15%,
+      #1A3D70 30%,
+      #2870B0 45%,
+      #C8683A 60%,
+      #E08A38 72%,
+      #EAA040 82%,
+      #0A1428 90%,
+      #040810 100%
+    );
+  }
+
+  /* Landscape SVG scene */
+  .landscape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Sun glow -->
+  .sun-glow {
+    position: absolute;
+    top: 50%;
+    left: 52%;
+    transform: translate(-50%, -50%);
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,240,120,0.6) 0%, rgba(255,180,50,0.3) 40%, transparent 70%);
+    filter: blur(12px);
+  }
+
+  /* Top overlay */
+  .overlay-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(to bottom, rgba(2,6,16,0.75) 0%, transparent 100%);
+  }
+
+  /* Left content overlay */
+  .overlay-left {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 420px;
+    background: linear-gradient(to right, rgba(3,8,18,0.92) 0%, rgba(5,12,26,0.7) 60%, transparent 100%);
+  }
+
+  /* Right fade */
+  .overlay-right {
+    position: absolute;
+    top: 0; bottom: 0; right: 0;
+    width: 100px;
+    background: linear-gradient(to left, rgba(3,8,18,0.5) 0%, transparent 100%);
+  }
+
+  /* Content -->
+  .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 52px;
+  }
+
+  .left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    max-width: 380px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+
+  .logo-chip {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #FF6B35, #FFB347);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(255, 107, 53, 0.4);
+    flex-shrink: 0;
+  }
+
+  .app-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 5px;
+    line-height: 1;
+  }
+
+  .tagline {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(to right, #FF6B35, transparent);
+  }
+
+  .right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .cta-btn {
+    background: linear-gradient(135deg, #FF6B35, #FFB347);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 14px 36px;
+    border-radius: 50px;
+    border: none;
+    text-transform: uppercase;
+    box-shadow: 0 6px 24px rgba(255, 107, 53, 0.45);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .feature-pills {
+    display: flex;
+    gap: 10px;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    white-space: nowrap;
+  }
+
+  /* Stars -->
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+
+  <div class="bg"></div>
+  <div class="sun-glow"></div>
+
+  <!-- Landscape -->
+  <svg class="landscape" viewBox="0 0 820 312" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="mfb1" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#2A5880;stop-opacity:0.55"/>
+        <stop offset="100%" style="stop-color:#0F2440;stop-opacity:0.85"/>
+      </linearGradient>
+      <linearGradient id="mfb2" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#081830;stop-opacity:0.96"/>
+        <stop offset="100%" style="stop-color:#030810;stop-opacity:1"/>
+      </linearGradient>
+    </defs>
+    <!-- Far mountains -->
+    <path d="M0,312 L0,190 L60,140 L120,170 L200,100 L270,140 L350,75 L420,120 L500,60 L570,105 L650,75 L720,120 L820,85 L820,312 Z" fill="url(#mfb1)"/>
+    <!-- Near mountains -->
+    <path d="M0,312 L0,230 L50,200 L110,230 L180,170 L250,210 L340,150 L410,195 L490,140 L560,180 L640,155 L710,200 L780,165 L820,190 L820,312 Z" fill="url(#mfb2)"/>
+    <!-- Foreground hills -->
+    <path d="M0,312 L0,280 L120,265 L280,275 L450,258 L600,270 L750,260 L820,268 L820,312 Z" fill="#030810"/>
+  </svg>
+
+  <!-- Stars -->
+  <div class="star" style="width:2px;height:2px;top:8%;left:55%;opacity:0.7"></div>
+  <div class="star" style="width:2px;height:2px;top:12%;left:65%;opacity:0.5"></div>
+  <div class="star" style="width:3px;height:3px;top:6%;left:75%;opacity:0.8"></div>
+  <div class="star" style="width:2px;height:2px;top:15%;left:82%;opacity:0.6"></div>
+  <div class="star" style="width:2px;height:2px;top:9%;left:90%;opacity:0.4"></div>
+  <div class="star" style="width:2px;height:2px;top:18%;left:58%;opacity:0.5"></div>
+  <div class="star" style="width:2px;height:2px;top:5%;left:98%;opacity:0.7"></div>
+
+  <div class="overlay-top"></div>
+  <div class="overlay-left"></div>
+  <div class="overlay-right"></div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="left">
+      <div class="brand-row">
+        <div class="logo-chip">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 2L3 9V19H8.5V13.5H13.5V19H19V9L11 2Z" fill="white" opacity="0.9"/>
+            <circle cx="11" cy="7.5" r="2.2" fill="white"/>
+          </svg>
+        </div>
+        <div class="app-name">JAPA</div>
+      </div>
+      <div class="tagline">Your travel companion</div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="right">
+      <button class="cta-btn">Download Free</button>
+      <div class="feature-pills">
+        <div class="pill">✈ Trip Planning</div>
+        <div class="pill">📍 Offline Maps</div>
+        <div class="pill">🌍 190+ Countries</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

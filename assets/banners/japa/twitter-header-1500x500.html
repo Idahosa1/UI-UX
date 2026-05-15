@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JAPA – Twitter/X Header</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1500px;
+    height: 500px;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .banner {
+    width: 1500px;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    background: #030C1E;
+  }
+
+  /* Background sky -->
+  .bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      #020810 0%,
+      #081A38 12%,
+      #122E5C 24%,
+      #1E5090 36%,
+      #2A70B8 48%,
+      #D06535 60%,
+      #E28840 70%,
+      #ECA045 78%,
+      #0A1830 88%,
+      #030C1E 100%
+    );
+  }
+
+  /* Horizon glow -->
+  .horizon {
+    position: absolute;
+    top: 200px;
+    left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(220, 120, 50, 0.2) 40%,
+      rgba(230, 140, 50, 0.15) 70%,
+      transparent 100%
+    );
+  }
+
+  /* Sun -->
+  .sun {
+    position: absolute;
+    top: 160px;
+    left: 52%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,248,150,0.7) 0%, rgba(255,200,60,0.4) 35%, transparent 70%);
+    filter: blur(8px);
+  }
+
+  /* SVG landscape -->
+  .landscape {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 320px;
+  }
+
+  /* Overlays -->
+  .overlay-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, rgba(2,8,20,0.7) 0%, transparent 100%);
+  }
+
+  /* Left fade -->
+  .overlay-left {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 500px;
+    background: linear-gradient(to right, rgba(2,8,20,0.88) 0%, rgba(3,10,25,0.6) 55%, transparent 100%);
+  }
+
+  /* Right dark -->
+  .overlay-right {
+    position: absolute;
+    top: 0; bottom: 0; right: 0;
+    width: 280px;
+    background: linear-gradient(to left, rgba(2,8,20,0.7) 0%, transparent 100%);
+  }
+
+  /* Bottom darken */
+  .overlay-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(to top, rgba(2,8,20,0.9) 0%, transparent 100%);
+  }
+
+  /* Stars */
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+
+  /* Content -->
+  .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 80px;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .left-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 480px;
+  }
+
+  .eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FF6B35;
+  }
+
+  .eyebrow-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #FFB347;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo-block {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FF6B35, #FFB347);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(255, 107, 53, 0.5);
+    flex-shrink: 0;
+  }
+
+  .app-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 8px;
+    line-height: 1;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+
+  .tagline {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+  }
+
+  /* Center divider section */
+  .center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    min-width: 120px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #FF6B35;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .stat-sep {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.12);
+  }
+
+  /* Right content */
+  .right-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .cta-primary {
+    background: linear-gradient(135deg, #FF6B35, #FFB347);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 18px 48px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 8px 28px rgba(255, 107, 53, 0.5);
+    white-space: nowrap;
+  }
+
+  .store-badges {
+    display: flex;
+    gap: 12px;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .badge .sm {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .badge .lg {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+  }
+
+  /* Decorative route line -->
+  .route-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 2px;
+    opacity: 0.06;
+    background: linear-gradient(to right, transparent, white, transparent);
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+
+  <div class="bg"></div>
+  <div class="sun"></div>
+  <div class="horizon"></div>
+
+  <!-- Landscape -->
+  <svg class="landscape" viewBox="0 0 1500 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="tw-mfar" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#2A608A;stop-opacity:0.55"/>
+        <stop offset="100%" style="stop-color:#112248;stop-opacity:0.85"/>
+      </linearGradient>
+      <linearGradient id="tw-mnear" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#091C38;stop-opacity:0.97"/>
+        <stop offset="100%" style="stop-color:#030810;stop-opacity:1"/>
+      </linearGradient>
+    </defs>
+    <!-- Far range -->
+    <path d="M0,320 L0,200 L100,140 L200,180 L340,95 L460,145 L590,65 L720,125 L860,45 L1000,110 L1140,70 L1280,130 L1400,90 L1500,140 L1500,320 Z" fill="url(#tw-mfar)"/>
+    <!-- Near range -->
+    <path d="M0,320 L0,250 L80,215 L180,248 L300,190 L410,230 L540,168 L660,212 L800,150 L920,200 L1050,165 L1170,215 L1300,175 L1420,220 L1500,195 L1500,320 Z" fill="url(#tw-mnear)"/>
+    <!-- Ground -->
+    <path d="M0,320 L0,300 L250,292 L500,298 L750,288 L1000,295 L1250,285 L1500,292 L1500,320 Z" fill="#030810"/>
+  </svg>
+
+  <!-- Stars -->
+  <div class="star" style="width:2px;height:2px;top:8%;left:38%;opacity:0.6"></div>
+  <div class="star" style="width:3px;height:3px;top:5%;left:44%;opacity:0.8"></div>
+  <div class="star" style="width:2px;height:2px;top:12%;left:60%;opacity:0.5"></div>
+  <div class="star" style="width:2px;height:2px;top:7%;left:70%;opacity:0.7"></div>
+  <div class="star" style="width:3px;height:3px;top:4%;left:78%;opacity:0.9"></div>
+  <div class="star" style="width:2px;height:2px;top:15%;left:85%;opacity:0.6"></div>
+  <div class="star" style="width:2px;height:2px;top:9%;left:92%;opacity:0.4"></div>
+  <div class="star" style="width:2px;height:2px;top:18%;left:67%;opacity:0.5"></div>
+  <div class="star" style="width:2px;height:2px;top:6%;left:55%;opacity:0.7"></div>
+
+  <div class="overlay-top"></div>
+  <div class="overlay-left"></div>
+  <div class="overlay-right"></div>
+  <div class="overlay-bottom"></div>
+  <div class="route-line"></div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Left -->
+    <div class="left-content">
+      <div class="eyebrow-row">
+        <div class="eyebrow-dot"></div>
+        <span class="eyebrow-text">Travel Smarter</span>
+      </div>
+      <div class="title-row">
+        <div class="logo-block">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2.5L3.5 11V22H9.5V15.5H16.5V22H22.5V11L13 2.5Z" fill="white" opacity="0.9"/>
+            <circle cx="13" cy="8.5" r="2.5" fill="white"/>
+          </svg>
+        </div>
+        <div class="app-title">JAPA</div>
+      </div>
+      <div class="tagline">Your travel companion</div>
+    </div>
+
+    <!-- Center -->
+    <div class="center-content">
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">190+</div>
+          <div class="stat-lbl">Countries</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <div class="stat-num">50K+</div>
+          <div class="stat-lbl">Travelers</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-lbl">Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="right-content">
+      <button class="cta-primary">Download Free</button>
+      <div class="store-badges">
+        <div class="badge">
+          <span class="sm">Available on</span>
+          <span class="lg">App Store</span>
+        </div>
+        <div class="badge">
+          <span class="sm">Get it on</span>
+          <span class="lg">Google Play</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

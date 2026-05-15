@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAPA – Instagram Post</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .banner {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    background: #0B1F4B;
+  }
+
+  /* Sky gradient */
+  .sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      185deg,
+      #020D1F 0%,
+      #0B2447 18%,
+      #1A4878 35%,
+      #2C6FAD 48%,
+      #E8824A 65%,
+      #F0A050 78%,
+      #F5C060 90%,
+      #F8D070 100%
+    );
+  }
+
+  /* Sun glow */
+  .sun {
+    position: absolute;
+    bottom: 290px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFF5C0 0%, #FFDD80 30%, #FFB347 60%, transparent 80%);
+    filter: blur(8px);
+    opacity: 0.9;
+  }
+
+  /* Atmospheric haze */
+  .haze {
+    position: absolute;
+    bottom: 250px;
+    left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to top, rgba(240, 160, 80, 0.35) 0%, transparent 100%);
+  }
+
+  /* Mountains far */
+  .mountains-far {
+    position: absolute;
+    bottom: 240px;
+    left: 0; right: 0;
+    height: 260px;
+  }
+
+  /* Mountains near */
+  .mountains-near {
+    position: absolute;
+    bottom: 200px;
+    left: 0; right: 0;
+    height: 320px;
+  }
+
+  /* Foreground */
+  .foreground {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 240px;
+    background: linear-gradient(to top, #04080F 0%, #0A1628 60%, transparent 100%);
+  }
+
+  /* Stars */
+  .stars {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.8; }
+  }
+
+  /* Dark gradient overlay at bottom for text */
+  .overlay-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 480px;
+    background: linear-gradient(to top,
+      rgba(2, 8, 20, 0.95) 0%,
+      rgba(4, 12, 30, 0.85) 30%,
+      rgba(6, 16, 40, 0.5) 60%,
+      transparent 100%
+    );
+  }
+
+  /* Top gradient for logo visibility */
+  .overlay-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom,
+      rgba(2, 8, 20, 0.7) 0%,
+      transparent 100%
+    );
+  }
+
+  /* Content */
+  .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 64px 72px;
+  }
+
+  /* Top bar */
+  .top-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FF6B35, #FFB347);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-text-small {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 3px;
+  }
+
+  .tag-pill {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 1px;
+    font-weight: 400;
+  }
+
+  /* Center hero text */
+  .hero-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    margin-top: 80px;
+  }
+
+  .eyebrow {
+    font-size: 16px;
+    font-weight: 500;
+    color: #FFB347;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 110px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 8px;
+    line-height: 1;
+    text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+  }
+
+  /* Bottom section */
+  .bottom-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .tagline {
+    font-size: 28px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 3px;
+    text-align: center;
+  }
+
+  .divider-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #FF6B35, transparent);
+    margin: 0 auto;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .cta-button {
+    background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 18px 52px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(255, 107, 53, 0.45);
+    text-transform: uppercase;
+  }
+
+  .app-stores {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .store-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .store-badge .store-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .store-badge .store-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+  }
+
+  /* Feature pills */
+  .features {
+    display: flex;
+    gap: 16px;
+  }
+
+  .feature-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feature-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FF6B35;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+
+  <!-- Sky -->
+  <div class="sky"></div>
+
+  <!-- Sun glow -->
+  <div class="sun"></div>
+  <div class="haze"></div>
+
+  <!-- Stars -->
+  <div class="stars">
+    <div class="star" style="width:2px;height:2px;top:8%;left:12%;animation-delay:0s"></div>
+    <div class="star" style="width:3px;height:3px;top:5%;left:28%;animation-delay:0.5s"></div>
+    <div class="star" style="width:2px;height:2px;top:12%;left:45%;animation-delay:1s"></div>
+    <div class="star" style="width:2px;height:2px;top:7%;left:62%;animation-delay:1.5s"></div>
+    <div class="star" style="width:3px;height:3px;top:4%;left:78%;animation-delay:0.8s"></div>
+    <div class="star" style="width:2px;height:2px;top:15%;left:90%;animation-delay:0.3s"></div>
+    <div class="star" style="width:2px;height:2px;top:18%;left:8%;animation-delay:2s"></div>
+    <div class="star" style="width:2px;height:2px;top:22%;left:35%;animation-delay:1.2s"></div>
+    <div class="star" style="width:3px;height:3px;top:10%;left:55%;animation-delay:0.7s"></div>
+    <div class="star" style="width:2px;height:2px;top:25%;left:72%;animation-delay:1.8s"></div>
+  </div>
+
+  <!-- Mountains far (lighter) -->
+  <div class="mountains-far">
+    <svg viewBox="0 0 1080 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:100%">
+      <defs>
+        <linearGradient id="mfar" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#3A6E9E;stop-opacity:0.7"/>
+          <stop offset="100%" style="stop-color:#1E4870;stop-opacity:0.9"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,260 L0,160 L80,100 L160,140 L260,60 L340,110 L420,40 L500,90 L580,20 L660,80 L740,50 L820,100 L900,70 L980,120 L1080,80 L1080,260 Z" fill="url(#mfar)"/>
+    </svg>
+  </div>
+
+  <!-- Mountains near (darker) -->
+  <div class="mountains-near">
+    <svg viewBox="0 0 1080 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:100%">
+      <defs>
+        <linearGradient id="mnear" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#0F2A50;stop-opacity:0.95"/>
+          <stop offset="100%" style="stop-color:#050E1E;stop-opacity:1"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,320 L0,220 L60,180 L140,220 L220,140 L300,180 L380,100 L460,160 L540,80 L620,150 L700,110 L780,170 L860,130 L940,190 L1020,150 L1080,180 L1080,320 Z" fill="url(#mnear)"/>
+    </svg>
+  </div>
+
+  <!-- Foreground -->
+  <div class="foreground"></div>
+
+  <!-- Overlays -->
+  <div class="overlay-bottom"></div>
+  <div class="overlay-top"></div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="logo-mark">
+        <div class="logo-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 3L4 11V22H10V16H16V22H22V11L13 3Z" fill="white" opacity="0.9"/>
+            <circle cx="13" cy="9" r="2.5" fill="white"/>
+          </svg>
+        </div>
+        <span class="logo-text-small">JAPA</span>
+      </div>
+      <div class="tag-pill">✈ Travel Smarter</div>
+    </div>
+
+    <!-- Hero center -->
+    <div class="hero-center">
+      <div class="eyebrow">Discover the World</div>
+      <div class="hero-headline">JAPA</div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="bottom-section">
+      <div class="features">
+        <div class="feature-pill"><span class="feature-dot"></span>Trip Planning</div>
+        <div class="feature-pill"><span class="feature-dot"></span>Local Guides</div>
+        <div class="feature-pill"><span class="feature-dot"></span>Offline Maps</div>
+      </div>
+
+      <div>
+        <div class="divider-line"></div>
+        <div style="height:20px"></div>
+        <div class="tagline">Your travel companion</div>
+      </div>
+
+      <div class="cta-row">
+        <button class="cta-button">Download Free</button>
+        <div class="app-stores">
+          <div class="store-badge">
+            <span class="store-label">App Store</span>
+            <span class="store-name">iOS</span>
+          </div>
+          <div class="store-badge">
+            <span class="store-label">Google Play</span>
+            <span class="store-name">Android</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

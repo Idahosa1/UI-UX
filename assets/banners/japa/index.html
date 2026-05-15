@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAPA – Banner Assets Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0A0A0F;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 48px 40px;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-chip {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FF6B35, #FFB347);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: white;
+  }
+
+  .header-meta {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1px;
+  }
+
+  .section {
+    margin-bottom: 60px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FF6B35;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .section-size {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+
+  .preview-frame {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: #111118;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  }
+
+  .preview-frame iframe {
+    display: block;
+    border: none;
+    transform-origin: top left;
+  }
+
+  .preview-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .preview-footer .file-name {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-family: monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .open-link {
+    font-size: 12px;
+    color: #FF6B35;
+    text-decoration: none;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+
+  .open-link:hover {
+    color: #FFB347;
+  }
+
+  /* Two column grid for smaller banners */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  /* Story preview - scale down */
+  .story-wrapper {
+    max-width: 360px;
+  }
+
+  /* Asset summary -->
+  .summary {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: 40px;
+  }
+
+  .summary-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+  }
+
+  .asset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .asset-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .asset-row:last-child {
+    border-bottom: none;
+  }
+
+  .asset-name {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .asset-dims {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-family: monospace;
+  }
+
+  .asset-tag {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: rgba(255, 107, 53, 0.15);
+    color: #FF6B35;
+    border: 1px solid rgba(255, 107, 53, 0.25);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand-row">
+    <div class="brand-chip">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <path d="M11 2L3 9V19H8.5V13.5H13.5V19H19V9L11 2Z" fill="white" opacity="0.9"/>
+        <circle cx="11" cy="7.5" r="2.2" fill="white"/>
+      </svg>
+    </div>
+    <span class="brand-name">JAPA</span>
+  </div>
+  <div class="header-meta">Social Media Banner Assets · 4 Formats</div>
+</div>
+
+
+<!-- Instagram Post -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <span class="section-title">Instagram Post</span>
+    <span class="section-size">1080 × 1080 px</span>
+  </div>
+  <div class="preview-frame" style="max-width:540px">
+    <iframe
+      src="instagram-post-1080x1080.html"
+      width="1080"
+      height="1080"
+      style="transform: scale(0.5); width:1080px; height:1080px; margin-bottom:-540px; margin-right:-540px;"
+    ></iframe>
+    <div class="preview-footer">
+      <span class="file-name">instagram-post-1080x1080.html</span>
+      <a href="instagram-post-1080x1080.html" target="_blank" class="open-link">Open Full Size →</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- Twitter/X Header -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <span class="section-title">Twitter / X Header</span>
+    <span class="section-size">1500 × 500 px</span>
+  </div>
+  <div class="preview-frame">
+    <iframe
+      src="twitter-header-1500x500.html"
+      width="1500"
+      height="500"
+      style="transform: scale(0.72); transform-origin: top left; width:1500px; height:500px; margin-bottom:-144px; margin-right:-420px;"
+    ></iframe>
+    <div class="preview-footer">
+      <span class="file-name">twitter-header-1500x500.html</span>
+      <a href="twitter-header-1500x500.html" target="_blank" class="open-link">Open Full Size →</a>
+    </div>
+  </div>
+</div>
+
+
+<div class="grid-2">
+
+  <!-- Facebook Cover -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <span class="section-title">Facebook Cover</span>
+      <span class="section-size">820 × 312 px</span>
+    </div>
+    <div class="preview-frame">
+      <iframe
+        src="facebook-cover-820x312.html"
+        width="820"
+        height="312"
+        style="transform: scale(0.72); transform-origin: top left; width:820px; height:312px; margin-bottom:-88px; margin-right:-230px;"
+      ></iframe>
+      <div class="preview-footer">
+        <span class="file-name">facebook-cover-820x312.html</span>
+        <a href="facebook-cover-820x312.html" target="_blank" class="open-link">Open Full Size →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instagram Story -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <span class="section-title">Instagram Story</span>
+      <span class="section-size">1080 × 1920 px</span>
+    </div>
+    <div class="preview-frame story-wrapper">
+      <iframe
+        src="instagram-story-1080x1920.html"
+        width="1080"
+        height="1920"
+        style="transform: scale(0.3); transform-origin: top left; width:1080px; height:1920px; margin-bottom:-1344px; margin-right:-756px;"
+      ></iframe>
+      <div class="preview-footer">
+        <span class="file-name">instagram-story-1080x1920.html</span>
+        <a href="instagram-story-1080x1920.html" target="_blank" class="open-link">Open Full Size →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- Asset Summary -->
+<div class="summary">
+  <div class="summary-title">Asset Summary</div>
+  <div class="asset-list">
+    <div class="asset-row">
+      <span class="asset-name">Instagram Post</span>
+      <span class="asset-dims">1080 × 1080 px · 1:1</span>
+      <span class="asset-tag">IG Feed</span>
+    </div>
+    <div class="asset-row">
+      <span class="asset-name">Instagram Story</span>
+      <span class="asset-dims">1080 × 1920 px · 9:16</span>
+      <span class="asset-tag">IG Story</span>
+    </div>
+    <div class="asset-row">
+      <span class="asset-name">Facebook Cover</span>
+      <span class="asset-dims">820 × 312 px · ~2.6:1</span>
+      <span class="asset-tag">FB Cover</span>
+    </div>
+    <div class="asset-row">
+      <span class="asset-name">Twitter / X Header</span>
+      <span class="asset-dims">1500 × 500 px · 3:1</span>
+      <span class="asset-tag">X Header</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
